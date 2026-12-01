@@ -106,7 +106,7 @@ new Chart(document.getElementById("timeline"),{type:"scatter",
  options:{maintainAspectRatio:false,plugins:{legend:{display:false},
    tooltip:{callbacks:{title:i=>i[0].raw.r.d+" · "+i[0].raw.r.pub,label:i=>wrap("“"+i.raw.r.q+"”",60)}}},
   scales:{x:{min:1948,max:2027,grid:{color:rule},ticks:{stepSize:10,callback:v=>String(v)}},
-   y:{min:.4,max:ORDER.length+.6,grid:{display:false},ticks:{stepSize:1,callback:v=>{const c=ORDER[ORDER.length-v];return c?CATS[c]:""},color:ink}}}}});
+   y:{min:.4,max:ORDER.length+.6,afterFit:s=>{s.width=Math.max(s.width,150)},grid:{display:false},ticks:{stepSize:1,callback:v=>{const c=ORDER[ORDER.length-v];return c?CATS[c]:""},color:ink}}}}});
 function wrap(s,n){const w=s.split(" "),o=[];let l="";for(const x of w){if((l+" "+x).length>n){o.push(l);l=x}else l=l?l+" "+x:x}o.push(l);return o}
 
 // decades
